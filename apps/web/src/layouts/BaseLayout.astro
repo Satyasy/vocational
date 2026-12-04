@@ -30,9 +30,15 @@ const {
 		<BaseHead title={title} description={description} />
 	</head>
 	<body class={bodyClass}>
-		<div class="vokasin-top-glow">
-			<Navbar variant={navVariant} userName={userName} sticky={stickyNavbar} />
-			<slot name="hero" />
+		<div class="relative overflow-hidden bg-white">
+			<div
+				aria-hidden="true"
+				class="vokasin-header-wave pointer-events-none absolute inset-x-0 top-0 select-none"
+			></div>
+			<div class="relative z-10">
+				<Navbar variant={navVariant} userName={userName} sticky={stickyNavbar} />
+				<slot name="hero" />
+			</div>
 		</div>
 
 		<main class="flex-1">

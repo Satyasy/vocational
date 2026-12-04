@@ -20,8 +20,8 @@
 	--color-ink: #121212;
 	--color-ink-strong: #0f172a;
 	--color-ink-body: #334155;
-	--color-ink-muted: #7e7e7e;
-	--color-ink-subtle: #64748b;
+	--color-ink-muted: #5c5c5c;
+	--color-ink-subtle: #475569;
 
 	--color-border-soft: #e6e6e6;
 	--color-border-subtle: #f1f5f9;
@@ -46,6 +46,32 @@
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
+	}
+
+	a[href],
+	button:not(:disabled),
+	summary,
+	select:not(:disabled),
+	label[for] {
+		cursor: pointer;
+	}
+
+	button:disabled,
+	select:disabled {
+		cursor: not-allowed;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
 	}
 }
 
@@ -77,9 +103,17 @@
 	transform: translateY(0);
 }
 
-.vokasin-top-glow {
-	background:
-		radial-gradient(65% 75% at 15% 0%, rgba(118, 188, 255, 0.32) 0%, rgba(255, 255, 255, 0) 70%),
-		radial-gradient(60% 70% at 88% 0%, rgba(44, 123, 242, 0.22) 0%, rgba(255, 255, 255, 0) 68%),
-		linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+.vokasin-header-wave {
+	width: 100%;
+	aspect-ratio: 120 / 67;
+	min-height: 100%;
+	background: url("/images/header-wave-bg.png") 50% / cover no-repeat;
+}
+
+.vokasin-footer-wave {
+	width: 100%;
+	aspect-ratio: 111 / 62;
+	min-height: 100%;
+	transform: scaleY(-1);
+	background: url("/images/footer-wave-bg.png") 50% / cover no-repeat;
 }
