@@ -65,12 +65,16 @@
 		0 36px 32px -16px rgba(44, 123, 242, 0.28);
 	border: 1px solid #ffffff;
 	color: #ffffff;
-	transition: transform 150ms ease, filter 150ms ease;
+	transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
 }
 
 .btn-vokasin-primary:hover {
 	filter: brightness(1.04);
 	transform: translateY(-1px);
+}
+
+.btn-vokasin-primary:active {
+	transform: translateY(0);
 }
 
 .vokasin-top-glow {

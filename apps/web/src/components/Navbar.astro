@@ -6,6 +6,7 @@ interface Props {
 	userName?: string;
 	ctaHref?: string;
 	ctaLabel?: string;
+	sticky?: boolean;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
 	userName = 'Siti Rahmawati, S.Kom.',
 	ctaHref = '/login',
 	ctaLabel = 'Mulai Coba',
+	sticky = false,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
@@ -23,19 +25,38 @@ function isActive(href: string): boolean {
 	if (href === '/') return pathname === '/';
 	return pathname === href || pathname.startsWith(`${href}/`);
 }
+
+// Wrap multi-word public items across 2 compact lines matching the Figma pill layout.
+function formatNavLabel(label: string): string[] {
+	if (variant === 'guru') return [label];
+	const twoLineItems = new Set([
+		'Roadmap Kompetensi',
+		'Jelajah Kompetensi',
+		'Mitra Industri',
+	]);
+	if (twoLineItems.has(label)) {
+		return label.split(' ');
+	}
+	return [label];
+}
 ---
 
-<header class="w-full px-4 pt-6 sm:px-6 lg:pt-10 relative z-40">
+<header
+	class:list={[
+		'w-full px-4 pt-6 sm:px-6 lg:pt-[41px] z-40',
+		sticky ? 'sticky top-0' : 'relative',
+	]}
+>
 	<nav
 		aria-label="Navigasi utama"
-		class="mx-auto flex h-[70px] w-full max-w-[1174px] items-center justify-between gap-4 rounded-full bg-white px-5 sm:px-8 shadow-[var(--shadow-nav-pill)] border border-slate-100/80"
+		class="mx-auto flex h-[70px] w-full max-w-[1174px] items-center justify-between gap-4 rounded-[100px] bg-white pl-5 pr-2.5 sm:pl-7 lg:pl-[37px] lg:pr-2.5 shadow-[var(--shadow-nav-pill)]"
 	>
 		<a
 			href={variant === 'guru' ? '/guru' : '/'}
-			class="flex items-center gap-2.5 text-[22px] font-extrabold tracking-tight text-ink no-underline shrink-0"
+			class="inline-flex items-center gap-2.5 text-[24px] font-extrabold leading-none tracking-[-0.02em] text-ink no-underline shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500"
 		>
 			<span
-				class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-sm font-extrabold text-white shadow-sm"
+				class="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#5e9bf6] to-[#2c7bf2] text-[15px] font-extrabold text-white shadow-sm"
 				aria-hidden="true"
 			>
 				V
@@ -43,22 +64,32 @@ function isActive(href: string): boolean {
 			<span>vokasin</span>
 		</a>
 
-		<ul class="hidden lg:flex items-center gap-6 xl:gap-8 m-0 p-0 list-none">
+		<ul
+			class:list={[
+				'hidden lg:flex items-center m-0 p-0 list-none',
+				variant === 'guru' ? 'gap-9 xl:gap-12' : 'gap-6 xl:gap-9',
+			]}
+		>
 			{
 				navItems.map((item) => {
 					const active = isActive(item.href);
+					const lines = formatNavLabel(item.label);
 					return (
 						<li>
 							<a
 								href={item.href}
+								aria-current={active ? 'page' : undefined}
 								class:list={[
-									'text-[15px] font-bold leading-snug transition-colors no-underline text-center block',
+									'inline-flex flex-col items-center justify-center text-center text-[15px] xl:text-[16px] font-bold no-underline transition-colors rounded-lg px-1.5 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
+									lines.length > 1 ? 'leading-[17px]' : 'leading-tight whitespace-nowrap',
 									active
 										? 'text-brand-500'
 										: 'text-ink-muted hover:text-brand-500',
 								]}
 							>
-								{item.label}
+								{lines.map((line) => (
+									<span>{line}</span>
+								))}
 							</a>
 						</li>
 					);
@@ -70,10 +101,12 @@ function isActive(href: string): boolean {
 			{
 				variant === 'guru' ? (
 					<>
-						<span class="text-[15px] font-bold text-ink-body">{userName}</span>
+						<span class="text-[15px] xl:text-[16px] font-bold text-ink-body whitespace-nowrap">
+							{userName}
+						</span>
 						<a
 							href="/login"
-							class="inline-flex items-center gap-1.5 rounded-[6px] border border-brand-200 bg-brand-100/80 px-3.5 py-2 text-[14px] font-semibold text-brand-500 no-underline transition-colors hover:bg-brand-100"
+							class="inline-flex h-[35px] items-center gap-1.5 rounded-[6px] border border-brand-200 bg-[#dbeafe]/80 px-3.5 text-[15px] font-semibold text-brand-500 no-underline transition-colors hover:bg-[#dbeafe] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
 						>
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -82,7 +115,7 @@ function isActive(href: string): boolean {
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
-								stroke-width="2"
+								stroke-width="2.2"
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								aria-hidden="true"
@@ -97,7 +130,7 @@ function isActive(href: string): boolean {
 				) : (
 					<a
 						href={ctaHref}
-						class="btn-vokasin-primary inline-flex h-[48px] min-w-[152px] items-center justify-center rounded-full px-6 text-[14px] font-extrabold no-underline"
+						class="btn-vokasin-primary inline-flex h-[50px] w-[161px] items-center justify-center rounded-[100px] text-[14px] font-extrabold leading-none no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
 					>
 						{ctaLabel}
 					</a>
@@ -111,9 +144,10 @@ function isActive(href: string): boolean {
 			aria-expanded="false"
 			aria-controls="mobile-nav-panel"
 			aria-label="Buka menu navigasi"
-			class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-soft text-ink-body hover:bg-brand-50"
+			class="lg:hidden mr-1.5 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-soft text-ink-body transition-colors hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
 		>
 			<svg
+				data-icon-open
 				xmlns="http://www.w3.org/2000/svg"
 				width="20"
 				height="20"
@@ -129,14 +163,31 @@ function isActive(href: string): boolean {
 				<line x1="4" x2="20" y1="12" y2="12" />
 				<line x1="4" x2="20" y1="18" y2="18" />
 			</svg>
+			<svg
+				data-icon-close
+				class="hidden"
+				xmlns="http://www.w3.org/2000/svg"
+				width="20"
+				height="20"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M18 6 6 18" />
+				<path d="m6 6 12 12" />
+			</svg>
 		</button>
 	</nav>
 
 	<div
 		id="mobile-nav-panel"
-		class="hidden lg:hidden mx-auto mt-3 max-w-[1174px] rounded-3xl bg-white p-5 shadow-[var(--shadow-nav-pill)] border border-slate-100"
+		class="hidden lg:hidden mx-auto mt-3 max-w-[1174px] rounded-[28px] bg-white p-5 shadow-[var(--shadow-nav-pill)] border border-slate-100"
 	>
-		<ul class="flex flex-col gap-3 m-0 p-0 list-none">
+		<ul class="flex flex-col gap-1.5 m-0 p-0 list-none">
 			{
 				navItems.map((item) => {
 					const active = isActive(item.href);
@@ -144,8 +195,10 @@ function isActive(href: string): boolean {
 						<li>
 							<a
 								href={item.href}
+								aria-current={active ? 'page' : undefined}
+								data-mobile-nav-link
 								class:list={[
-									'block rounded-xl px-3 py-2 text-[15px] font-bold no-underline transition-colors',
+									'block rounded-2xl px-4 py-2.5 text-[15px] font-bold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500',
 									active
 										? 'bg-brand-50 text-brand-500'
 										: 'text-ink-muted hover:bg-slate-50 hover:text-brand-500',
@@ -161,11 +214,11 @@ function isActive(href: string): boolean {
 		<div class="mt-4 border-t border-border-subtle pt-4">
 			{
 				variant === 'guru' ? (
-					<div class="flex items-center justify-between gap-3">
+					<div class="flex items-center justify-between gap-3 px-1">
 						<span class="text-sm font-bold text-ink-body">{userName}</span>
 						<a
 							href="/login"
-							class="rounded-[6px] border border-brand-200 bg-brand-100/80 px-3.5 py-2 text-sm font-semibold text-brand-500 no-underline"
+							class="inline-flex h-[35px] items-center gap-1.5 rounded-[6px] border border-brand-200 bg-[#dbeafe]/80 px-3.5 text-sm font-semibold text-brand-500 no-underline"
 						>
 							Keluar
 						</a>
@@ -173,7 +226,7 @@ function isActive(href: string): boolean {
 				) : (
 					<a
 						href={ctaHref}
-						class="btn-vokasin-primary flex h-[46px] w-full items-center justify-center rounded-full text-[14px] font-extrabold no-underline"
+						class="btn-vokasin-primary flex h-[48px] w-full items-center justify-center rounded-[100px] text-[14px] font-extrabold no-underline"
 					>
 						{ctaLabel}
 					</a>
@@ -186,11 +239,33 @@ function isActive(href: string): boolean {
 <script>
 	const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-nav-toggle]');
 	const panel = document.getElementById('mobile-nav-panel');
+	const iconOpen = toggle?.querySelector<SVGElement>('[data-icon-open]');
+	const iconClose = toggle?.querySelector<SVGElement>('[data-icon-close]');
+
+	function setMenuOpen(open: boolean) {
+		if (!toggle || !panel) return;
+		toggle.setAttribute('aria-expanded', String(open));
+		toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+		panel.classList.toggle('hidden', !open);
+		iconOpen?.classList.toggle('hidden', open);
+		iconClose?.classList.toggle('hidden', !open);
+	}
+
 	if (toggle && panel) {
 		toggle.addEventListener('click', () => {
-			const expanded = toggle.getAttribute('aria-expanded') === 'true';
-			toggle.setAttribute('aria-expanded', String(!expanded));
-			panel.classList.toggle('hidden');
+			const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+			setMenuOpen(!isOpen);
+		});
+
+		panel.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+			link.addEventListener('click', () => setMenuOpen(false));
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+				setMenuOpen(false);
+				toggle.focus();
+			}
 		});
 	}
 </script>
