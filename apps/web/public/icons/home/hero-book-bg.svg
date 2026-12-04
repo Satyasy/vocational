@@ -1,0 +1,33 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="148.844" height="171.551" viewBox="0 0 148.844 171.551" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 5">
+<g id="Vector 1" filter="url(#filter0_d_0_39)">
+<path d="M45.3332 15.3H29.3C21.0157 15.3 14.3 22.0157 14.3 30.3V130.726C14.3 139.011 21.0157 145.726 29.3 145.726H109.544C117.828 145.726 124.544 139.011 124.544 130.726V30.3C124.544 22.0157 117.828 15.3 109.544 15.3H86.5662H45.3332Z" fill="#2C7BF2"/>
+</g>
+<foreignObject x="14.2421" y="24.5738" width="139.874" height="162.877"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.95px);clip-path:url(#bgblur_0_0_39_clip_path);height:100%;width:100%"></div></foreignObject><g id="Vector 2" filter="url(#filter1_i_0_39)" data-figma-bg-blur-radius="15.9">
+<path d="M60.5645 40.4738H45.1421C36.8579 40.4738 30.1421 47.1896 30.1421 55.4738L30.1421 156.551C30.1421 164.836 36.8579 171.551 45.1421 171.551H123.216C131.5 171.551 138.216 164.836 138.216 156.551V55.4738C138.216 47.1896 131.5 40.4738 123.216 40.4738L85.03 40.4738H60.5645Z" fill="#AED5FB" fill-opacity="0.45"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_39" x="0" y="0" width="148.844" height="169.026" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="5" dy="4"/>
+<feGaussianBlur stdDeviation="9.65"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_39"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_39" result="shape"/>
+</filter>
+<filter id="filter1_i_0_39" x="14.2421" y="24.5738" width="139.874" height="162.877" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="12.55"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.6875 0 0 0 0 0.846814 0 0 0 0 1 0 0 0 0.38 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_39"/>
+</filter>
+<clipPath id="bgblur_0_0_39_clip_path" transform="translate(-14.2421 -24.5738)"><path d="M60.5645 40.4738H45.1421C36.8579 40.4738 30.1421 47.1896 30.1421 55.4738L30.1421 156.551C30.1421 164.836 36.8579 171.551 45.1421 171.551H123.216C131.5 171.551 138.216 164.836 138.216 156.551V55.4738C138.216 47.1896 131.5 40.4738 123.216 40.4738L85.03 40.4738H60.5645Z"/>
+</clipPath></defs>
+</svg>

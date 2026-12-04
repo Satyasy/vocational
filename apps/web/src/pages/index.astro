@@ -1,19 +1,739 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeFaq from '../components/home/HomeFaq.tsx';
+import HomePreviewModal from '../components/home/HomePreviewModal.tsx';
+
+const stats = [
+	{
+		value: '9,2%',
+		label: 'TINGKAT LULUS KUALIFIKASI',
+		description:
+			'Dari 1.569 siswa yang diajukan ke mitra sertifikasi TBIG (2025), hanya 145 yang lulus standar.',
+	},
+	{
+		value: '1.000+',
+		label: 'DOKUMEN SKKNI RESMI',
+		description: 'Ribuan dokumen standar kompetensi perlu ditelusuri dan diterapkan.',
+	},
+	{
+		value: '100%',
+		label: 'KEPUTUSAN DI TANGAN GURU',
+		description: 'Setiap keputusan guru perlu didukung data dan konfirmasi yang jelas.',
+	},
+];
+
+const steps = [
+	{
+		title: 'Pilih unit kompetensi',
+		description: 'Mulai dari unit kompetensi SKKNI yang relevan dengan kelas peminatan Anda.',
+		image: '/images/home/cara-kerja-1.png',
+		width: 640,
+		height: 498,
+		alt: 'Ilustrasi memilih unit kompetensi SKKNI',
+	},
+	{
+		title: 'Baca kartu saran dari teks asli',
+		description:
+			'Sistem menyusun kartu langsung dari Elemen dan Kriteria Unjuk Kerja SKKNI resmi, bukan karangan AI.',
+		image: '/images/home/cara-kerja-2.png',
+		width: 640,
+		height: 424,
+		alt: 'Ilustrasi meninjau kartu saran dari dokumen SKKNI resmi',
+	},
+	{
+		title: 'Seret ke kanvas, cek alat lab',
+		description:
+			'Tarik kartu satu per satu ke modul ajar. Resource Feasibility Checker memeriksa kesiapan alat lab Anda.',
+		image: '/images/home/cara-kerja-3.png',
+		width: 640,
+		height: 430,
+		alt: 'Ilustrasi menyusun kartu ke kanvas modul dan memeriksa kesiapan alat lab',
+	},
+	{
+		title: 'Ekspor jadi dokumen Anda',
+		description:
+			'Unduh modul ajar sebagai dokumen yang tetap Anda miliki, tanpa akun aktif untuk dibaca ulang.',
+		image: '/images/home/cara-kerja-4.png',
+		width: 640,
+		height: 444,
+		alt: 'Ilustrasi mengekspor modul ajar menjadi dokumen milik guru',
+	},
+];
+
+const partnerRow1 = [
+	{ name: 'Google', src: '/images/home/partner-google.png', width: 3000, height: 2000 },
+	{ name: 'Markaz', src: '/images/home/partner-markaz.png', width: 192, height: 55 },
+	{ name: 'Weza Group', src: '/images/home/partner-weza.png', width: 120, height: 120 },
+	{ name: 'Java Creativox', src: '/images/home/partner-java-creativox.png', width: 266, height: 190 },
+	{ name: 'Digiprener', src: '/images/home/partner-digiprener.png', width: 225, height: 225 },
+];
+
+const partnerRow2 = [
+	{ name: 'Wowrack', src: '/images/home/partner-wowrack.png', width: 512, height: 512 },
+	{ name: 'Axelbit', src: '/images/home/partner-axelbit.png', width: 1630, height: 768 },
+	{ name: 'Jagoan Hosting', src: '/images/home/partner-jagoan-hosting.png', width: 200, height: 57 },
+	{ name: 'Radnext', src: '/images/home/partner-radnext.png', width: 200, height: 188 },
+	{ name: 'Global Infra Teknologi', src: '/images/home/partner-global-infra.png', width: 450, height: 112 },
+];
 ---
 
-<BaseLayout>
-	<section slot="hero" class="mx-auto max-w-[1174px] px-4 pb-16 pt-14 text-center sm:px-6">
-		<span
-			class="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-500"
+<BaseLayout bodyClass="bg-[#f8faff] text-ink">
+	<!-- HERO -->
+	<section
+		slot="hero"
+		class="relative mx-auto max-w-[1440px] px-4 pb-20 pt-14 sm:px-6 md:pb-28 md:pt-24 lg:pt-[152px] lg:pb-[160px]"
+	>
+		<!-- Dekorasi kiri hero (desktop/tablet) -->
+		<div
+			aria-hidden="true"
+			class="pointer-events-none hidden md:block absolute left-6 lg:left-[123px] top-12 lg:top-[84px] select-none"
 		>
-			Setup Fondasi Frontend VokasIn Selesai
-		</span>
-		<h1 class="mx-auto mt-5 max-w-3xl text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
-			Fondasi Astro + Tailwind v4 + React Siap Digunakan
-		</h1>
-		<p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-			Template blog bawaan sudah dibersihkan. Design token, navbar, dan footer VokasIn sudah siap untuk implementasi halaman dari Figma.
-		</p>
+			<div class="relative h-[177px] w-[152px]">
+				<img
+					src="/icons/home/hero-book-bg.svg"
+					alt=""
+					width="124"
+					height="156"
+					class="h-[156px] w-[124px] rotate-[11.27deg] drop-shadow-sm"
+				/>
+				<img
+					src="/icons/home/hero-book-lines.svg"
+					alt=""
+					width="72"
+					height="81"
+					class="absolute left-[38px] top-[52px] h-[81px] w-[72px] rotate-[11.27deg]"
+				/>
+				<img
+					src="/icons/home/star-3.svg"
+					alt=""
+					width="13"
+					height="13"
+					class="absolute left-[22px] top-[148px] -rotate-6"
+				/>
+				<img
+					src="/icons/home/star-1.svg"
+					alt=""
+					width="17"
+					height="17"
+					class="absolute left-[80px] top-[160px] rotate-6"
+				/>
+				<img
+					src="/icons/home/star-2.svg"
+					alt=""
+					width="21"
+					height="21"
+					class="absolute left-[36px] top-[188px] -rotate-12"
+				/>
+			</div>
+		</div>
+
+		<!-- Dekorasi kanan hero (desktop/tablet) -->
+		<div
+			aria-hidden="true"
+			class="pointer-events-none hidden md:block absolute right-6 lg:right-[68px] bottom-10 lg:bottom-[90px] select-none"
+		>
+			<div class="relative h-[180px] w-[220px]">
+				<img
+					src="/icons/home/hero-folder-back.svg"
+					alt=""
+					width="191"
+					height="146"
+					class="absolute left-2 top-0 h-[146px] w-[191px] -rotate-[9.06deg]"
+				/>
+				<div class="absolute left-[18px] top-[18px] h-[104px] w-[74px] -rotate-[21.78deg] rounded-[7px] bg-white p-1.5 shadow-[2px_3px_6.7px_rgba(0,0,0,0.14)]">
+					<div class="h-full w-full rounded-[6px] bg-[#dfdfdf]"></div>
+				</div>
+				<div class="absolute left-[58px] top-[14px] h-[104px] w-[74px] -rotate-[18.06deg] rounded-[7px] bg-[#dfdfdf] p-1.5 shadow-[2px_3px_6.7px_rgba(0,0,0,0.14)]">
+					<div class="h-full w-full rounded-[6px] bg-white"></div>
+				</div>
+				<div class="absolute left-[96px] top-[24px] h-[104px] w-[74px] -rotate-[2.79deg] rounded-[7px] bg-white p-1.5 shadow-[2px_3px_6.7px_rgba(0,0,0,0.14)]">
+					<div class="h-full w-full rounded-[6px] bg-[#e2f1ff]"></div>
+				</div>
+				<img
+					src="/icons/home/hero-folder-front.svg"
+					alt=""
+					width="191"
+					height="104"
+					class="absolute left-3 top-[42px] h-[104px] w-[191px] -rotate-[9.06deg]"
+				/>
+				<img
+					src="/icons/home/hero-folder-skkni-text.svg"
+					alt=""
+					width="79"
+					height="27"
+					class="absolute left-[38px] top-[118px] h-[27px] w-[79px] -rotate-[9.06deg]"
+				/>
+				<img
+					src="/icons/home/star-6.svg"
+					alt=""
+					width="10"
+					height="10"
+					class="absolute -top-6 right-2 -rotate-18"
+				/>
+				<img
+					src="/icons/home/star-1.svg"
+					alt=""
+					width="17"
+					height="17"
+					class="absolute -top-4 right-9 rotate-6"
+				/>
+				<img
+					src="/icons/home/star-2.svg"
+					alt=""
+					width="21"
+					height="21"
+					class="absolute right-12 top-3 -rotate-12"
+				/>
+			</div>
+		</div>
+
+		<!-- Konten utama Hero -->
+		<div class="relative z-10 mx-auto flex max-w-[820px] flex-col items-center text-center">
+			<span class="btn-vokasin-secondary inline-flex min-h-[35px] items-center justify-center rounded-full px-6 py-1 text-[13px] sm:text-[14px] font-semibold">
+				SKKNI Perangkat Ajar
+			</span>
+
+			<h1 class="mt-5 font-[var(--font-display)] text-[34px] font-bold leading-[1.18] tracking-[-0.02em] text-ink sm:text-[48px] lg:text-[60px] lg:leading-[70px]">
+				Susun jobsheet SMK dari <span class="text-brand-600">SKKNI asli</span>, bukan dari nol.
+			</h1>
+
+			<p class="mt-5 max-w-[652px] text-[15px] leading-[25px] text-ink sm:text-[16px]">
+				Kartu saran ditarik langsung dari teks Unit Kompetensi &amp; KUK resmi. Anda yang menyeret, mengecek alat lab, dan mengekspor, sistem tidak mengarang sendiri.
+			</p>
+
+			<div class="mt-8 flex w-full max-w-[540px] flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
+				<!-- // TODO: arahkan ke /login setelah halaman login selesai -->
+				<button
+					type="button"
+					data-preview-route="/login"
+					class="btn-vokasin-primary inline-flex h-[56px] sm:h-[60px] w-full sm:w-[260px] items-center justify-center rounded-[100px] text-[14px] font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+				>
+					Mulai Coba
+				</button>
+				<a
+					href="#cara-kerja"
+					class="btn-vokasin-secondary inline-flex h-[56px] sm:h-[60px] w-full sm:w-[260px] items-center justify-center rounded-[100px] text-[14px] font-extrabold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+				>
+					Lihat Cara Kerja
+				</a>
+			</div>
+		</div>
 	</section>
+
+	<!-- TANTANGAN VOKASI -->
+	<section class="mx-auto max-w-[1240px] px-4 py-14 sm:px-6 lg:py-20">
+		<div class="mx-auto max-w-[881px] text-center">
+			<p class="text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-brand-600">
+				TANTANGAN VOKASI
+			</p>
+			<h2 class="mt-2 font-[var(--font-display)] text-[26px] sm:text-[32px] font-semibold leading-tight tracking-[-0.32px] text-ink">
+				Kesenjangan Standar dan Realitas Pembelajaran
+			</h2>
+			<p class="mx-auto mt-3 max-w-[850px] text-[15px] sm:text-[16px] leading-6 text-ink-muted">
+				Kurikulum Merdeka memberi otonomi bagi SMK membuka kelas peminatan lintas jurusan, namun penyelarasan dengan standar kompetensi resmi membutuhkan instrumen operasional yang akurat.
+			</p>
+		</div>
+
+		<div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
+			{
+				stats.map((stat) => (
+					<div class="flex flex-col items-center text-center px-2">
+						<p class="bg-gradient-to-l from-[#1d68e0] to-[#4c92fa] bg-clip-text font-[var(--font-display)] text-[48px] sm:text-[56px] lg:text-[64px] font-bold leading-none tracking-[-0.64px] text-transparent">
+							{stat.value}
+						</p>
+						<h3 class="mt-3 text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-ink">
+							{stat.label}
+						</h3>
+						<p class="mt-2 max-w-[363px] text-[14px] leading-5 tracking-[0.14px] text-ink-muted">
+							{stat.description}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<!-- CARA KERJA -->
+	<section id="cara-kerja" class="mx-auto max-w-[1300px] px-4 py-16 sm:px-6 lg:py-24 scroll-mt-6">
+		<div class="mx-auto max-w-[881px] text-center">
+			<p class="text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-brand-600">
+				CARA KERJA
+			</p>
+			<h2 class="mt-2 font-[var(--font-display)] text-[26px] sm:text-[32px] font-semibold leading-tight tracking-[-0.32px] text-ink">
+				Empat langkah, dari SKKNI ke jobsheet
+			</h2>
+			<p class="mx-auto mt-3 max-w-[850px] text-[15px] sm:text-[16px] leading-6 text-ink-muted">
+				Tidak ada tombol ajaib. Tiap langkah butuh tindakan eksplisit dari Anda.
+			</p>
+		</div>
+
+		<div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5 relative">
+			{
+				steps.map((step, index) => (
+					<div class="relative flex flex-col">
+						<article class="flex h-full flex-col rounded-[20px] bg-white p-3.5 pb-6 shadow-[var(--shadow-footer-card)]">
+							<div class="flex h-[183px] w-full items-center justify-center overflow-hidden rounded-[10px] bg-gradient-to-br from-[#eaf4ff] to-[#f8faff] p-3">
+								<img
+									src={step.image}
+									alt={step.alt}
+									width={step.width}
+									height={step.height}
+									class="max-h-full w-auto object-contain"
+									loading="lazy"
+								/>
+							</div>
+							<h3 class="mt-5 px-2 font-[var(--font-display)] text-[16px] font-semibold leading-[22px] tracking-[-0.16px] text-ink">
+								{step.title}
+							</h3>
+							<p class="mt-2 px-2 text-[14px] leading-5 text-ink-muted">
+								{step.description}
+							</p>
+						</article>
+
+						{index < steps.length - 1 && (
+							<div
+								aria-hidden="true"
+								class="hidden lg:flex absolute -right-[36px] top-[142px] z-20 h-[52px] w-[52px] items-center justify-center rounded-[10px] bg-[rgba(44,123,242,0.16)]"
+							>
+								<div class="flex h-[41px] w-[41px] items-center justify-center rounded-[8px] bg-brand-500">
+									<img
+										src="/icons/home/arrow-down-dark.svg"
+										alt=""
+										width="22"
+										height="22"
+										class="h-[22px] w-[22px] -rotate-90 brightness-0 invert"
+									/>
+								</div>
+							</div>
+						)}
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<!-- PARTNERSHIP -->
+	<section class="w-full overflow-hidden py-14 lg:py-20">
+		<div class="mx-auto max-w-[905px] px-4 text-center sm:px-6">
+			<p class="text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-brand-600">
+				PARTNERSHIP
+			</p>
+			<h2 class="mt-2 font-[var(--font-display)] text-[26px] sm:text-[32px] font-semibold leading-tight tracking-[-0.32px] text-ink">
+				Menjadi Bagian dari Kolaborasi Terpercaya.
+			</h2>
+			<p class="mt-3 text-[15px] sm:text-[16px] leading-6 text-ink-muted">
+				VokasIn dipercaya oleh berbagai institusi pendidikan vokasi untuk peningkatan kompetensi generasi masa depan.
+			</p>
+		</div>
+
+		<div class="relative mx-auto mt-10 max-w-[1440px] px-4 sm:px-6">
+			<div
+				aria-hidden="true"
+				class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-36 bg-gradient-to-r from-[#f8faff] to-transparent"
+			></div>
+			<div
+				aria-hidden="true"
+				class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-36 bg-gradient-to-l from-[#f8faff] to-transparent"
+			></div>
+
+			<div class="flex flex-wrap items-center justify-center gap-4 lg:gap-6">
+				{
+					partnerRow1.map((partner) => (
+						<div class="flex h-[108px] w-[calc(50%-0.5rem)] sm:h-[120px] sm:w-[210px] lg:h-[130px] lg:w-[240px] items-center justify-center rounded-[20px] border-2 border-border-soft bg-white px-6 py-4">
+							<img
+								src={partner.src}
+								alt={`Logo mitra ${partner.name}`}
+								width={partner.width}
+								height={partner.height}
+								class="max-h-[76px] w-auto max-w-[170px] object-contain"
+								loading="lazy"
+							/>
+						</div>
+					))
+				}
+			</div>
+
+			<div class="mt-4 lg:mt-6 flex flex-wrap items-center justify-center gap-4 lg:gap-6">
+				{
+					partnerRow2.map((partner) => (
+						<div class="flex h-[108px] w-[calc(50%-0.5rem)] sm:h-[120px] sm:w-[210px] lg:h-[130px] lg:w-[240px] items-center justify-center rounded-[20px] border-2 border-border-soft bg-white px-6 py-4">
+							<img
+								src={partner.src}
+								alt={`Logo mitra ${partner.name}`}
+								width={partner.width}
+								height={partner.height}
+								class="max-h-[76px] w-auto max-w-[170px] object-contain"
+								loading="lazy"
+							/>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- KENAPA VOKASIN -->
+	<section class="relative w-full overflow-hidden py-16 lg:py-24">
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-0 flex flex-col"
+		>
+			<div class="h-44 w-full bg-gradient-to-b from-[#f8faff] to-[#e3eafa]"></div>
+			<div class="flex-1 w-full bg-[#e3eafa]"></div>
+			<div class="h-44 w-full bg-gradient-to-t from-[#f8faff] to-[#e3eafa]"></div>
+		</div>
+
+		<div class="relative z-10 mx-auto max-w-[1240px] px-4 sm:px-6">
+			<div class="mx-auto max-w-[881px] text-center">
+				<p class="text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-[#0a54b3]">
+					KENAPA VOKASIN
+				</p>
+				<h2 class="mt-2 font-[var(--font-display)] text-[26px] sm:text-[32px] font-semibold leading-tight tracking-[-0.32px] text-ink">
+					Batasan yang sengaja kami Pertahankan
+				</h2>
+				<p class="mx-auto mt-3 max-w-[850px] text-[15px] sm:text-[16px] leading-6 text-ink-muted">
+					Empat batasan yang sengaja kami pertahankan, bukan fitur yang kami lepas begitu saja.
+				</p>
+			</div>
+
+			<div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12 lg:gap-7">
+				<!-- Card 1 Wide -->
+				<article class="relative overflow-hidden rounded-[20px] bg-white p-6 sm:p-8 shadow-[var(--shadow-footer-card)] md:col-span-2 lg:col-span-7">
+					<div
+						aria-hidden="true"
+						class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(118,188,255,0.35)_0%,transparent_70%)]"
+					></div>
+					<div class="relative z-10 flex h-full flex-col justify-between gap-6">
+						<div class="flex h-[185px] items-center justify-start">
+							<img
+								src="/images/home/kenapa-1.png"
+								alt="Ilustrasi dokumen RPP tervalidasi SKKNI resmi"
+								width="640"
+								height="488"
+								class="max-h-[185px] w-auto object-contain"
+								loading="lazy"
+							/>
+						</div>
+						<div>
+							<h3 class="font-[var(--font-display)] text-[16px] font-semibold leading-snug tracking-[-0.16px] text-ink">
+								Bukan generator RPP asal jadi
+							</h3>
+							<p class="mt-2 max-w-[656px] text-[14px] leading-5 text-ink-muted">
+								Kartu saran ditarik langsung dari teks Unit Kompetensi dan Kriteria Unjuk Kerja SKKNI asli. Perluasan dengan AI bersifat opsional dan selalu ditandai jelas saat dipakai, tidak pernah dicampur diam-diam dengan teks standar.
+							</p>
+						</div>
+					</div>
+				</article>
+
+				<!-- Card 2 -->
+				<article class="relative overflow-hidden rounded-[20px] bg-white p-6 sm:p-8 shadow-[var(--shadow-footer-card)] lg:col-span-5">
+					<div
+						aria-hidden="true"
+						class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(118,188,255,0.35)_0%,transparent_70%)]"
+					></div>
+					<div class="relative z-10 flex h-full flex-col justify-between gap-6">
+						<div class="flex h-[185px] items-center justify-start">
+							<img
+								src="/images/home/kenapa-2.png"
+								alt="Ilustrasi guru menyeret kartu satu per satu ke kanvas modul"
+								width="640"
+								height="459"
+								class="max-h-[185px] w-auto object-contain"
+								loading="lazy"
+							/>
+						</div>
+						<div>
+							<h3 class="font-[var(--font-display)] text-[16px] font-semibold leading-snug tracking-[-0.16px] text-ink">
+								Anda yang memutuskan
+							</h3>
+							<p class="mt-2 text-[14px] leading-5 text-ink-muted">
+								Tiap kartu diseret satu per satu ke kanvas, tanpa tombol 'setujui semua'.
+							</p>
+						</div>
+					</div>
+				</article>
+
+				<!-- Card 3 -->
+				<article class="relative overflow-hidden rounded-[20px] bg-white p-6 sm:p-8 shadow-[var(--shadow-footer-card)] lg:col-span-4">
+					<div
+						aria-hidden="true"
+						class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(118,188,255,0.35)_0%,transparent_70%)]"
+					></div>
+					<div class="relative z-10 flex h-full flex-col justify-between gap-6">
+						<div class="flex h-[185px] items-center justify-start">
+							<img
+								src="/images/home/kenapa-3.png"
+								alt="Ilustrasi pengecekan kesesuaian alat laboratorium"
+								width="640"
+								height="553"
+								class="max-h-[185px] w-auto object-contain"
+								loading="lazy"
+							/>
+						</div>
+						<div>
+							<h3 class="font-[var(--font-display)] text-[16px] font-semibold leading-snug tracking-[-0.16px] text-ink">
+								Cek alat lab dulu
+							</h3>
+							<p class="mt-2 text-[14px] leading-5 text-ink-muted">
+								Resource Feasibility Checker mencocokkan fungsi alat dengan inventaris lab Anda.
+							</p>
+						</div>
+					</div>
+				</article>
+
+				<!-- Card 4 -->
+				<article class="relative overflow-hidden rounded-[20px] bg-white p-6 sm:p-8 shadow-[var(--shadow-footer-card)] lg:col-span-5">
+					<div
+						aria-hidden="true"
+						class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(118,188,255,0.35)_0%,transparent_70%)]"
+					></div>
+					<div class="relative z-10 flex h-full flex-col justify-between gap-6">
+						<div class="flex h-[185px] items-center justify-start">
+							<img
+								src="/images/home/kenapa-4.png"
+								alt="Ilustrasi analisis kesenjangan skill di luar standar SKKNI"
+								width="640"
+								height="545"
+								class="max-h-[185px] w-auto object-contain"
+								loading="lazy"
+							/>
+						</div>
+						<div>
+							<h3 class="font-[var(--font-display)] text-[16px] font-semibold leading-snug tracking-[-0.16px] text-ink">
+								Skill di luar standar tidak dibuang
+							</h3>
+							<p class="mt-2 text-[14px] leading-5 text-ink-muted">
+								Kompetensi belum tercatat SKKNI ditandai sebagai gap, bukan hilang begitu saja.
+							</p>
+						</div>
+					</div>
+				</article>
+
+				<!-- Card 5 Blue Action Card -->
+				<div class="flex flex-col justify-end rounded-[20px] bg-gradient-to-br from-[#2563eb] to-[#1d68e0] p-7 text-white shadow-[var(--shadow-footer-card)] md:col-span-2 lg:col-span-3">
+					<p class="font-[var(--font-display)] text-[16px] font-semibold leading-6 tracking-[-0.16px]">
+						Mulai eksplorasi standar kompetensi nasional dengan lebih mudah dan praktis.
+					</p>
+					<!-- // TODO: ganti ke <a href="/jelajah-kompetensi"> setelah halaman selesai -->
+					<button
+						type="button"
+						data-preview-route="/jelajah-kompetensi"
+						class="mt-6 inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg py-2 font-[var(--font-display)] text-[16px] font-semibold italic text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+					>
+						<span>Jelajahi Lebih Lanjut</span>
+						<img
+							src="/icons/home/arrow-down-white.svg"
+							alt=""
+							width="19"
+							height="19"
+							aria-hidden="true"
+							class="h-[19px] w-[19px] -rotate-90"
+						/>
+					</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- DUA ALAT TERBUKA -->
+	<section id="alat-terbuka" class="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:py-20">
+		<div class="mx-auto max-w-[881px] text-center">
+			<p class="text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-brand-600">
+				BUKAN CUMA UNTUK GURU
+			</p>
+			<h2 class="mt-2 font-[var(--font-display)] text-[26px] sm:text-[32px] font-semibold leading-tight tracking-[-0.32px] text-ink">
+				Dua alat terbuka untuk siapa saja
+			</h2>
+			<p class="mx-auto mt-3 max-w-[850px] text-[15px] sm:text-[16px] leading-6 text-ink-muted">
+				Dua alat berbasis SKKNI ini terbuka untuk siapa saja, tanpa perlu akun atau login.
+			</p>
+		</div>
+
+		<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+			<!-- // TODO: ganti ke <a href="/roadmap"> setelah halaman selesai -->
+			<button
+				type="button"
+				data-preview-route="/roadmap"
+				class="group flex min-h-[143px] w-full items-center justify-between gap-4 rounded-[20px] bg-white p-6 text-left shadow-[var(--shadow-footer-card)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+			>
+				<div class="flex items-start sm:items-center gap-5">
+					<div class="flex h-[66px] w-[66px] shrink-0 items-center justify-center rounded-[10px] bg-[rgba(175,216,255,0.38)]">
+						<img
+							src="/icons/home/tool-roadmap.svg"
+							alt=""
+							width="32"
+							height="32"
+							aria-hidden="true"
+							class="h-8 w-8"
+						/>
+					</div>
+					<div>
+						<h3 class="font-[var(--font-display)] text-[16px] font-semibold tracking-[-0.16px] text-ink group-hover:text-brand-600 transition-colors">
+							Roadmap Kompetensi
+						</h3>
+						<p class="mt-1.5 text-[14px] leading-5 text-ink-muted">
+							Susuri unit kompetensi SKKNI per program keahlian dan tandai yang sudah Anda kuasai.
+						</p>
+					</div>
+				</div>
+				<img
+					src="/icons/home/chevron-light.svg"
+					alt=""
+					width="32"
+					height="32"
+					aria-hidden="true"
+					class="h-8 w-8 shrink-0 rotate-90 transition-transform group-hover:translate-x-1"
+				/>
+			</button>
+
+			<!-- // TODO: ganti ke <a href="/jelajah-kompetensi"> setelah halaman selesai -->
+			<button
+				type="button"
+				data-preview-route="/jelajah-kompetensi"
+				class="group flex min-h-[143px] w-full items-center justify-between gap-4 rounded-[20px] bg-white p-6 text-left shadow-[var(--shadow-footer-card)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+			>
+				<div class="flex items-start sm:items-center gap-5">
+					<div class="flex h-[66px] w-[66px] shrink-0 items-center justify-center rounded-[10px] bg-[rgba(175,216,255,0.38)]">
+						<img
+							src="/icons/home/tool-user-search.svg"
+							alt=""
+							width="33"
+							height="33"
+							aria-hidden="true"
+							class="h-8 w-8"
+						/>
+					</div>
+					<div>
+						<h3 class="font-[var(--font-display)] text-[16px] font-semibold tracking-[-0.16px] text-ink group-hover:text-brand-600 transition-colors">
+							Jelajah Kompetensi
+						</h3>
+						<p class="mt-1.5 text-[14px] leading-5 text-ink-muted">
+							Tempelkan ringkasan pengalaman Anda, temukan unit kompetensi SKKNI yang berkaitan.
+						</p>
+					</div>
+				</div>
+				<img
+					src="/icons/home/chevron-light.svg"
+					alt=""
+					width="32"
+					height="32"
+					aria-hidden="true"
+					class="h-8 w-8 shrink-0 rotate-90 transition-transform group-hover:translate-x-1"
+				/>
+			</button>
+		</div>
+	</section>
+
+	<!-- REGULASI -->
+	<section id="regulasi" class="relative w-full overflow-hidden py-16 lg:py-24 scroll-mt-6">
+		<img
+			src="/icons/home/regulasi-ellipse.svg"
+			alt=""
+			width="1297"
+			height="1132"
+			aria-hidden="true"
+			class="pointer-events-none hidden lg:block absolute -right-96 -top-24 select-none opacity-80"
+		/>
+
+		<div class="relative z-10 mx-auto max-w-[1140px] px-4 sm:px-6">
+			<div class="max-w-[635px]">
+				<p class="text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-brand-600">
+					REGULASI
+				</p>
+				<h2 class="mt-2 font-[var(--font-display)] text-[26px] sm:text-[32px] font-semibold leading-tight tracking-[-0.32px] text-ink">
+					Landasan Regulasi Resmi
+				</h2>
+				<p class="mt-3 text-[15px] sm:text-[16px] leading-6 text-ink-muted">
+					Kurikulum Merdeka mewajibkan sekolah menentukan sendiri kelas peminatannya dan menurunkan kompetensi keahlian secara terverifikasi. VokasIn dibangun untuk memenuhi kebutuhan standar kurikulum tersebut.
+				</p>
+			</div>
+
+			<div class="relative mt-8 max-w-[1000px] overflow-hidden rounded-[20px] bg-white p-6 pl-8 sm:p-9 sm:pl-12 shadow-[var(--shadow-footer-card)]">
+				<img
+					src="/images/home/regulasi-bar.png"
+					alt=""
+					width="7"
+					height="202"
+					aria-hidden="true"
+					class="pointer-events-none absolute bottom-5 left-0 top-5 h-[calc(100%-2.5rem)] w-[7px] rounded-l-full object-cover"
+				/>
+
+				<h3 class="font-[var(--font-display)] text-[16px] font-semibold leading-snug tracking-[-0.16px] text-ink">
+					Kesesuaian Standar Kompetensi Nasional
+				</h3>
+
+				<p class="mt-3 text-[15px] leading-6 text-ink-muted">
+					Seluruh pemetaan perangkat ajar mengacu langsung pada dokumen resmi SKKNI yang ditetapkan oleh Kementerian Ketenagakerjaan RI serta kerangka pedoman pembelajaran dan asesmen vokasi dari Kemendikdasmen.
+				</p>
+				<p class="mt-3 text-[15px] leading-6 text-ink-muted">
+					Setiap elemen kompetensi dan kriteria unjuk kerja diturunkan secara presisi untuk memastikan kesiapan peserta didik menghadapi uji kompetensi dan sertifikasi keahlian.
+				</p>
+
+				<p class="mt-4 text-[15px] italic leading-6 text-ink-muted">
+					<span class="font-semibold">Sumber rujukan: </span>
+					<a
+						href="https://www.kemendikdasmen.go.id/download/file/1391"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4 hover:text-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+					>
+						Permendikdasmen Nomor 12 Tahun 2025 (Pedoman Standar Kurikulum &amp; Pembelajaran)
+						<span class="sr-only"> (membuka tab baru)</span>
+					</a>
+				</p>
+			</div>
+
+			<p class="mt-5 max-w-[950px] text-[15px] leading-6 text-ink-muted">
+				*VokasIn memposisikan diri sebagai instrumen digital guru dalam mempermudah adopsi regulasi SKKNI secara langsung di ruang kelas dan laboratorium praktikum.
+			</p>
+		</div>
+	</section>
+
+	<!-- FAQ -->
+	<section id="faq" class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:py-20 scroll-mt-6">
+		<div class="mx-auto max-w-[881px] text-center">
+			<p class="text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-brand-600">
+				FAQ
+			</p>
+			<h2 class="mt-2 font-[var(--font-display)] text-[26px] sm:text-[32px] font-semibold leading-tight tracking-[-0.32px] text-ink">
+				Pertanyaan yang sering ditanyakan
+			</h2>
+		</div>
+
+		<HomeFaq client:load />
+	</section>
+
+	<!-- MULAI SEKARANG -->
+	<section id="mulai-sekarang" class="mx-auto max-w-[900px] px-4 pb-8 pt-12 text-center sm:px-6 lg:pt-16">
+		<p class="text-[14px] sm:text-[16px] font-bold uppercase tracking-[1.6px] text-brand-600">
+			MULAI SEKARANG
+		</p>
+		<h2 class="mt-2 font-[var(--font-display)] text-[26px] sm:text-[32px] font-semibold leading-tight tracking-[-0.32px] text-ink">
+			Ajukan ke kaprogli atau kepala sekolah Anda
+		</h2>
+		<p class="mx-auto mt-3 max-w-[787px] text-[15px] sm:text-[16px] leading-6 text-ink-muted">
+			Langkah paling realistis adalah membawanya ke rapat program keahlian untuk mempermudah penyusunan perangkat ajar berbasis SKKNI di sekolah Anda.
+		</p>
+
+		<div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
+			<!-- // TODO: arahkan ke /guru setelah halaman dashboard guru selesai -->
+			<button
+				type="button"
+				data-preview-route="/guru"
+				class="btn-vokasin-primary inline-flex h-[56px] sm:h-[60px] w-full sm:w-[260px] items-center justify-center rounded-[100px] text-[14px] font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+			>
+				Coba Alur Guru
+			</button>
+			<!-- // TODO: arahkan ke /kaprogli setelah halaman dashboard kaprogli selesai -->
+			<button
+				type="button"
+				data-preview-route="/kaprogli"
+				class="btn-vokasin-secondary inline-flex h-[56px] sm:h-[60px] w-full sm:w-[260px] items-center justify-center rounded-[100px] px-5 text-[14px] font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+			>
+				Buka Dashboard Kaprogli
+			</button>
+		</div>
+	</section>
+
+	<HomePreviewModal client:load />
 </BaseLayout>

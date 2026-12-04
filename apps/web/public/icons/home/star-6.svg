@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10.0887" height="10.0887" viewBox="0 0 10.0887 10.0887" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Star 6" d="M5.04434 0L6.40677 3.68191L10.0887 5.04434L6.40677 6.40677L5.04434 10.0887L3.68191 6.40677L0 5.04434L3.68191 3.68191L5.04434 0Z" fill="url(#paint0_radial_0_4)"/>
+<defs>
+<radialGradient id="paint0_radial_0_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(5.04434 5.04434) rotate(180) scale(5.04434)">
+<stop stop-color="#2C7BF2"/>
+<stop offset="1" stop-color="#63A0FD"/>
+</radialGradient>
+</defs>
+</svg>

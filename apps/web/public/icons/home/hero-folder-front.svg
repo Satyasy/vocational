@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="190.936" height="104.113" viewBox="0 0 190.936 104.113" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-15.9" y="-15.9" width="222.736" height="135.913"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.95px);clip-path:url(#bgblur_0_0_42_clip_path);height:100%;width:100%"></div></foreignObject><g id="Vector 2" filter="url(#filter0_i_0_42)" data-figma-bg-blur-radius="15.9">
+<path d="M46.6468 0H15C6.71573 0 0 6.71574 0 15V89.1126C0 97.3969 6.71574 104.113 15 104.113H175.936C184.22 104.113 190.936 97.3968 190.936 89.1126V34.5446C190.936 26.2603 184.22 19.5446 175.936 19.5446H84.9034C80.3099 19.5446 75.8565 17.9635 72.2915 15.0669L59.2587 4.47772C55.6937 1.58115 51.2403 0 46.6468 0Z" fill="#AED5FB" fill-opacity="0.45"/>
+</g>
+<defs>
+<filter id="filter0_i_0_42" x="-15.9" y="-15.9" width="222.736" height="135.913" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="12.55"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.6875 0 0 0 0 0.846814 0 0 0 0 1 0 0 0 0.38 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_42"/>
+</filter>
+<clipPath id="bgblur_0_0_42_clip_path" transform="translate(15.9 15.9)"><path d="M46.6468 0H15C6.71573 0 0 6.71574 0 15V89.1126C0 97.3969 6.71574 104.113 15 104.113H175.936C184.22 104.113 190.936 97.3968 190.936 89.1126V34.5446C190.936 26.2603 184.22 19.5446 175.936 19.5446H84.9034C80.3099 19.5446 75.8565 17.9635 72.2915 15.0669L59.2587 4.47772C55.6937 1.58115 51.2403 0 46.6468 0Z"/>
+</clipPath></defs>
+</svg>

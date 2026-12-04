@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="541.2" height="455.2" viewBox="0 0 541.2 455.2" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_29" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="50" y="50" width="442" height="356">
+<rect id="Rectangle 15" x="50.1" y="50.1" width="441" height="355" rx="20" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_29)">
+<g id="Rectangle 27" filter="url(#filter0_d_0_29)">
+<rect x="50.1" y="50.1" width="441" height="355" rx="20" fill="white"/>
+</g>
+<circle id="Ellipse 1" cx="537.1" cy="28.1" r="398" fill="url(#paint0_radial_0_29)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_29" x="0" y="0" width="541.2" height="455.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="25.05"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_29"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_29" result="shape"/>
+</filter>
+<radialGradient id="paint0_radial_0_29" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(537.1 28.1) rotate(90) scale(398)">
+<stop stop-color="#76BCFF"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

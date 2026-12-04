@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="iconamoon:arrow-up-2-light">
+<path id="Vector" d="M26.9167 22.1667L19 14.25L11.0833 22.1667" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_34)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_34" x1="11.0833" y1="18.2083" x2="26.9167" y2="18.2083" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2C7BF2"/>
+<stop offset="1" stop-color="#4C92FA"/>
+</linearGradient>
+</defs>
+</svg>
