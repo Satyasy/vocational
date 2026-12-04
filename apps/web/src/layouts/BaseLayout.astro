@@ -1,0 +1,42 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	navVariant?: 'public' | 'guru';
+	userName?: string;
+	showFooter?: boolean;
+	bodyClass?: string;
+}
+
+const {
+	title,
+	description,
+	navVariant = 'public',
+	userName,
+	showFooter = true,
+	bodyClass = 'bg-white text-ink',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body class={bodyClass}>
+		<div class="vokasin-top-glow">
+			<Navbar variant={navVariant} userName={userName} />
+			<slot name="hero" />
+		</div>
+
+		<main class="flex-1">
+			<slot />
+		</main>
+
+		{showFooter && <Footer />}
+	</body>
+</html>

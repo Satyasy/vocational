@@ -1,0 +1,196 @@
+---
+import { GURU_NAV_ITEMS, PUBLIC_NAV_ITEMS } from '../consts';
+
+interface Props {
+	variant?: 'public' | 'guru';
+	userName?: string;
+	ctaHref?: string;
+	ctaLabel?: string;
+}
+
+const {
+	variant = 'public',
+	userName = 'Siti Rahmawati, S.Kom.',
+	ctaHref = '/login',
+	ctaLabel = 'Mulai Coba',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const navItems = variant === 'guru' ? GURU_NAV_ITEMS : PUBLIC_NAV_ITEMS;
+
+function isActive(href: string): boolean {
+	if (href.startsWith('/#')) return false;
+	if (href === '/') return pathname === '/';
+	return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="w-full px-4 pt-6 sm:px-6 lg:pt-10 relative z-40">
+	<nav
+		aria-label="Navigasi utama"
+		class="mx-auto flex h-[70px] w-full max-w-[1174px] items-center justify-between gap-4 rounded-full bg-white px-5 sm:px-8 shadow-[var(--shadow-nav-pill)] border border-slate-100/80"
+	>
+		<a
+			href={variant === 'guru' ? '/guru' : '/'}
+			class="flex items-center gap-2.5 text-[22px] font-extrabold tracking-tight text-ink no-underline shrink-0"
+		>
+			<span
+				class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-sm font-extrabold text-white shadow-sm"
+				aria-hidden="true"
+			>
+				V
+			</span>
+			<span>vokasin</span>
+		</a>
+
+		<ul class="hidden lg:flex items-center gap-6 xl:gap-8 m-0 p-0 list-none">
+			{
+				navItems.map((item) => {
+					const active = isActive(item.href);
+					return (
+						<li>
+							<a
+								href={item.href}
+								class:list={[
+									'text-[15px] font-bold leading-snug transition-colors no-underline text-center block',
+									active
+										? 'text-brand-500'
+										: 'text-ink-muted hover:text-brand-500',
+								]}
+							>
+								{item.label}
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+
+		<div class="hidden lg:flex items-center gap-4 shrink-0">
+			{
+				variant === 'guru' ? (
+					<>
+						<span class="text-[15px] font-bold text-ink-body">{userName}</span>
+						<a
+							href="/login"
+							class="inline-flex items-center gap-1.5 rounded-[6px] border border-brand-200 bg-brand-100/80 px-3.5 py-2 text-[14px] font-semibold text-brand-500 no-underline transition-colors hover:bg-brand-100"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								width="14"
+								height="14"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+								<polyline points="16 17 21 12 16 7" />
+								<line x1="21" x2="9" y1="12" y2="12" />
+							</svg>
+							<span>Keluar</span>
+						</a>
+					</>
+				) : (
+					<a
+						href={ctaHref}
+						class="btn-vokasin-primary inline-flex h-[48px] min-w-[152px] items-center justify-center rounded-full px-6 text-[14px] font-extrabold no-underline"
+					>
+						{ctaLabel}
+					</a>
+				)
+			}
+		</div>
+
+		<button
+			type="button"
+			data-mobile-nav-toggle
+			aria-expanded="false"
+			aria-controls="mobile-nav-panel"
+			aria-label="Buka menu navigasi"
+			class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-soft text-ink-body hover:bg-brand-50"
+		>
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="20"
+				height="20"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<line x1="4" x2="20" y1="6" y2="6" />
+				<line x1="4" x2="20" y1="12" y2="12" />
+				<line x1="4" x2="20" y1="18" y2="18" />
+			</svg>
+		</button>
+	</nav>
+
+	<div
+		id="mobile-nav-panel"
+		class="hidden lg:hidden mx-auto mt-3 max-w-[1174px] rounded-3xl bg-white p-5 shadow-[var(--shadow-nav-pill)] border border-slate-100"
+	>
+		<ul class="flex flex-col gap-3 m-0 p-0 list-none">
+			{
+				navItems.map((item) => {
+					const active = isActive(item.href);
+					return (
+						<li>
+							<a
+								href={item.href}
+								class:list={[
+									'block rounded-xl px-3 py-2 text-[15px] font-bold no-underline transition-colors',
+									active
+										? 'bg-brand-50 text-brand-500'
+										: 'text-ink-muted hover:bg-slate-50 hover:text-brand-500',
+								]}
+							>
+								{item.label}
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+		<div class="mt-4 border-t border-border-subtle pt-4">
+			{
+				variant === 'guru' ? (
+					<div class="flex items-center justify-between gap-3">
+						<span class="text-sm font-bold text-ink-body">{userName}</span>
+						<a
+							href="/login"
+							class="rounded-[6px] border border-brand-200 bg-brand-100/80 px-3.5 py-2 text-sm font-semibold text-brand-500 no-underline"
+						>
+							Keluar
+						</a>
+					</div>
+				) : (
+					<a
+						href={ctaHref}
+						class="btn-vokasin-primary flex h-[46px] w-full items-center justify-center rounded-full text-[14px] font-extrabold no-underline"
+					>
+						{ctaLabel}
+					</a>
+				)
+			}
+		</div>
+	</div>
+</header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-nav-toggle]');
+	const panel = document.getElementById('mobile-nav-panel');
+	if (toggle && panel) {
+		toggle.addEventListener('click', () => {
+			const expanded = toggle.getAttribute('aria-expanded') === 'true';
+			toggle.setAttribute('aria-expanded', String(!expanded));
+			panel.classList.toggle('hidden');
+		});
+	}
+</script>
